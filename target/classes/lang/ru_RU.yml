@@ -1,0 +1,202 @@
+# ============================================================
+# BusinessCore — русская локализация (MiniMessage)
+# Плейсхолдеры записываются в угловых скобках: <amount>, <business> и т.д.
+# Пустое значение ключа = сообщение не отправляется.
+# ============================================================
+
+prefix: "<gray>[<gradient:#E8A230:#ECD32D>Business</gradient>]</gray> "
+
+command:
+  description: "Управление бизнесами"
+
+# ---------- Ошибки ----------
+error:
+  no-permission: "<red>У вас недостаточно прав для этого действия.</red>"
+  player-only: "<red>Команда доступна только игрокам.</red>"
+  console-only: "<red>Команда доступна только из консоли (используйте её через NPC Citizens).</red>"
+  player-not-found: "<red>Игрок <yellow><player></yellow> не найден в сети.</red>"
+  business-not-found: "<red>Бизнес <yellow><id></yellow> не найден.</red>"
+  business-exists: "<red>Бизнес с ID <yellow><id></yellow> уже существует.</red>"
+  invalid-id: "<red>Некорректный ID бизнеса <yellow><id></yellow>. Разрешены только символы a-z, 0-9 и _, длина 1-32.</red>"
+  invalid-name: "<red>Название бизнеса не может быть пустым.</red>"
+  name-too-long: "<red>Название бизнеса слишком длинное (максимум <yellow><max></yellow> символов).</red>"
+  type-not-found: "<red>Тип бизнеса <yellow><type></yellow> не найден в types.yml.</red>"
+  invalid-number: "<red>Некорректное число: <yellow><value></yellow>.</red>"
+  invalid-price-kind: "<red>Укажите тип цены: <yellow>buy</yellow> или <yellow>sell</yellow>.</red>"
+  negative-number: "<red>Число должно быть больше нуля.</red>"
+  price-too-high: "<red>Слишком большая сумма. Максимум: <yellow><max></yellow>.</red>"
+  not-owner: "<red>Вы не владелец этого бизнеса.</red>"
+  already-owner: "<red>Вы уже владеете этим бизнесом.</red>"
+  same-owner: "<red>Этот игрок уже является владельцем бизнеса.</red>"
+  not-owned-by-server: "<red>Этот бизнес не принадлежит серверу.</red>"
+  not-for-sale: "<red>Этот бизнес не продаётся.</red>"
+  server-not-buying: "<red>Сервер не выкупает этот бизнес (цена продажи серверу не установлена).</red>"
+  insufficient-funds: "<red>Недостаточно средств: нужно <yellow><price></yellow>, у вас <yellow><balance></yellow>.</red>"
+  economy-unavailable: "<red>Экономика PlayerPoints недоступна. Обратитесь к администратору.</red>"
+  payment-failed: "<red>Не удалось провести платёж. Попробуйте ещё раз или обратитесь к администратору.</red>"
+  nothing-to-collect: "<red>В сейфе бизнеса <yellow><business></yellow> нет средств для сбора.</red>"
+  balance-too-small: "<red>В сейфе бизнеса <yellow><business></yellow> пока недостаточно средств (<yellow><balance></yellow>).</red>"
+  input-timeout: "<red>Время ввода цены истекло.</red>"
+  input-invalid: "<red>Введите положительное число (например, <yellow>1500</yellow>) или <yellow>отмена</yellow>.</red>"
+  internal: "<red>Произошла внутренняя ошибка. Подробности в консоли сервера.</red>"
+
+# ---------- Успешные действия ----------
+success:
+  collected: "<green>Вы забрали <yellow><amount></yellow> из сейфа бизнеса <yellow><business></yellow>.</green>"
+  bought-from-server: "<green>Вы купили бизнес <yellow><business></yellow> у сервера за <yellow><price></yellow>.</green>"
+  sold-to-server: "<green>Вы продали бизнес <yellow><business></yellow> серверу за <yellow><price></yellow>.</green>"
+  bought-from-player: "<green>Вы купили бизнес <yellow><business></yellow> у игрока <yellow><seller></yellow> за <yellow><price></yellow>.</green>"
+  sold-to-player: "<green>Вы продали бизнес <yellow><business></yellow> игроку <yellow><buyer></yellow> за <yellow><price></yellow> (налог: <yellow><tax></yellow>, на счёт: <yellow><net></yellow>).</green>"
+  safe-paid: "<green>Вам выплачено <yellow><amount></yellow> из сейфа бизнеса <yellow><business></yellow> (смена владельца).</green>"
+  price-set: "<green>Цена продажи бизнеса <yellow><business></yellow> установлена: <yellow><price></yellow>.</green>"
+  price-removed: "<green>Бизнес <yellow><business></yellow> снят с продажи.</green>"
+  price-input-start: "<yellow>Введите в чат цену продажи бизнеса <gold><business></gold> или <yellow>отмена</yellow>. На ввод дано <yellow><seconds></yellow> сек.</yellow>"
+  price-input-cancelled: "<yellow>Ввод цены отменён.</yellow>"
+  created: "<green>Бизнес <yellow><id></yellow> успешно создан.</green>"
+  deleted: "<green>Бизнес <yellow><id></yellow> удалён.</green>"
+  owner-set: "<green>Владелец бизнеса <yellow><id></yellow> изменён на <yellow><owner></yellow>.</green>"
+  price-changed: "<green>Цена <yellow><kind></yellow> для бизнеса <yellow><id></yellow> установлена: <yellow><amount></yellow>.</green>"
+  money-added: "<green>В сейф бизнеса <yellow><id></yellow> добавлено <yellow><amount></yellow>. Баланс сейфа: <yellow><balance></yellow>.</green>"
+  reloaded: "<green>Конфигурация и локализация перезагружены.</green>"
+
+word:
+  buy: "покупки у сервера"
+  sell: "продажи серверу"
+
+# ---------- Справка ----------
+help:
+  header: "<gold>BusinessCore — доступные команды:</gold>"
+  player-menu: "<gray> • <yellow>/business menu [id]</yellow> — открыть меню бизнеса</gray>"
+  player-realtor: "<gray> • <yellow>/business realtor menu</yellow> — меню риэлтора</gray>"
+  player-collect: "<gray> • <yellow>/business collect [id]</yellow> — забрать прибыль из сейфа</gray>"
+  admin-header: "<gold>Административные команды (business.admin):</gold>"
+  admin-create: "<gray> • <yellow>/business create [id] [type] [name]</yellow></gray>"
+  admin-delete: "<gray> • <yellow>/business delete [id]</yellow></gray>"
+  admin-list: "<gray> • <yellow>/business list</yellow></gray>"
+  admin-info: "<gray> • <yellow>/business info [id]</yellow></gray>"
+  admin-setowner: "<gray> • <yellow>/business setowner [id] [player|SERVER]</yellow></gray>"
+  admin-setprice: "<gray> • <yellow>/business setprice [id] buy|sell [amount]</yellow></gray>"
+  admin-givemoney: "<gray> • <yellow>/business givemoney [id] [amount]</yellow></gray>"
+  admin-reload: "<gray> • <yellow>/business reload</yellow></gray>"
+
+# ---------- Информация о бизнесе ----------
+info:
+  header: "<gold>=== Бизнес <yellow><id></yellow> ===</gold>"
+  type: "<gray>Тип: <white><type></white></gray>"
+  name: "<gray>Название: <white><name></white></gray>"
+  owner: "<gray>Владелец: <white><owner></white></gray>"
+  balance: "<gray>Сейф: <yellow><balance></yellow></gray>"
+  server-buy-price: "<gray>Цена покупки у сервера: <yellow><price></yellow></gray>"
+  server-sell-price: "<gray>Цена продажи серверу: <yellow><price></yellow></gray>"
+  player-sell-price: "<gray>Цена продажи игроку: <yellow><price></yellow></gray>"
+  share: "<gray>Доля владельца: <white><owner_share>%</white>, налог: <white><tax>%</white></gray>"
+  status-for-sale: "<gray>Статус: <green>продаётся</green></gray>"
+  status-not-for-sale: "<gray>Статус: <red>не продаётся</red></gray>"
+
+list:
+  header: "<gold>Бизнесы (<white><count></white>):</gold>"
+  entry: "<gray> • <yellow><id></yellow> — <white><name></white> [<type>], владелец: <white><owner></white>, сейф: <yellow><balance></yellow></gray>"
+  empty: "<gray>Бизнесы отсутствуют.</gray>"
+
+# ---------- GUI ----------
+gui:
+  filler-name: " "
+  main:
+    title: "<gradient:#E8A230:#ECD32D>Бизнесы</gradient> <gray>(<page>/<pages>)</gray>"
+    item:
+      name: "<gradient:#E8A230:#ECD32D><business></gradient>"
+      lore:
+        - "<gray>Тип: <white><type></white></gray>"
+        - "<gray>Владелец: <white><owner></white></gray>"
+        - "<gray>Сейф: <yellow><balance></yellow></gray>"
+        - "<gray>Цена: <yellow><price></yellow></gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы открыть</yellow>"
+    page-info:
+      name: "<gold>Страница <white><page></white>/<white><pages></white></gold>"
+      lore:
+        - "<gray>Всего бизнесов: <white><count></white></gray>"
+    button:
+      prev:
+        name: "<yellow>« Назад</yellow>"
+        lore:
+          - "<gray>Предыдущая страница</gray>"
+      next:
+        name: "<yellow>Вперёд »</yellow>"
+        lore:
+          - "<gray>Следующая страница</gray>"
+      back:
+        name: "<yellow>← Назад</yellow>"
+        lore:
+          - "<gray>К списку бизнесов</gray>"
+  business:
+    title: "<gradient:#E8A230:#ECD32D><business></gradient>"
+    info:
+      name: "<gradient:#E8A230:#ECD32D><business></gradient>"
+      lore:
+        - "<gray>ID: <white><id></white></gray>"
+        - "<gray>Тип: <white><type></white></gray>"
+        - "<gray>Владелец: <white><owner></white></gray>"
+        - "<gray>Сейф: <yellow><balance></yellow></gray>"
+        - "<gray>Покупка у сервера: <yellow><server_buy></yellow></gray>"
+        - "<gray>Выкуп сервером: <yellow><server_sell></yellow></gray>"
+        - "<gray>Цена для игроков: <yellow><player_sell></yellow></gray>"
+        - "<gray>Доля владельца: <white><owner_share>%</white>, налог: <white><tax>%</white></gray>"
+    type-info:
+      name: "<aqua>Параметры типа «<white><type></white>»</aqua>"
+      lore:
+        - "<gray>Доля владельца: <white><owner_share>%</white></gray>"
+        - "<gray>Налог: <white><tax>%</white></gray>"
+    buy-server:
+      name: "<green>Купить у сервера</green>"
+      lore:
+        - "<gray>Цена: <yellow><price></yellow></gray>"
+        - "<gray>Ваш баланс: <yellow><balance></yellow></gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы купить</yellow>"
+    buy-player:
+      name: "<green>Купить у игрока</green>"
+      lore:
+        - "<gray>Владелец: <white><owner></white></gray>"
+        - "<gray>Цена: <yellow><price></yellow></gray>"
+        - "<gray>Налог сделки (<white><tax_percent>%</white>): <yellow><tax></yellow></gray>"
+        - "<gray>Ваш баланс: <yellow><balance></yellow></gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы купить</yellow>"
+    collect:
+      name: "<green>Забрать прибыль</green>"
+      lore:
+        - "<gray>В сейфе: <yellow><balance></yellow></gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы забрать</yellow>"
+    set-price:
+      name: "<gold>Установить цену продажи</gold>"
+      lore:
+        - "<gray>Текущая цена: <yellow><price></yellow></gray>"
+        - "<gray>Цена вводится в чат.</gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы изменить</yellow>"
+    sell-server:
+      name: "<gold>Продать серверу</gold>"
+      lore:
+        - "<gray>Сервер выкупит бизнес за <yellow><price></yellow></gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы продать</yellow>"
+    remove-sale:
+      name: "<red>Снять с продажи</red>"
+      lore:
+        - "<gray>Бизнес перестанет быть доступен для покупки игроками.</gray>"
+        - ""
+        - "<yellow>Нажмите, чтобы снять</yellow>"
+    unavailable-buy:
+      name: "<red>Покупка недоступна</red>"
+      lore:
+        - "<gray>Сервер не продаёт этот бизнес.</gray>"
+    unavailable-sell:
+      name: "<red>Продажа серверу недоступна</red>"
+      lore:
+        - "<gray>Сервер не выкупает этот бизнес.</gray>"
+    unavailable-player:
+      name: "<red>Не продаётся</red>"
+      lore:
+        - "<gray>Владелец не выставил бизнес на продажу.</gray>"

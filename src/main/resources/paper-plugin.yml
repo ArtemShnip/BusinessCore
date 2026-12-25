@@ -1,0 +1,30 @@
+name: BusinessCore
+version: '1.0.0'
+main: ru.stepanyaa.businesscore.BusinessCore
+description: 'Универсальный плагин управления бизнесами: владельцы, сейфы прибыли, продажа между игроками.'
+authors: [stepanyaa]
+api-version: '26.2'
+
+dependencies:
+  server:
+    PlayerPoints:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    CasinoRoulette:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Citizens:
+      load: BEFORE
+      required: false
+      join-classpath: false
+
+permissions:
+  business.admin:
+    description: 'Полный доступ к административным командам BusinessCore'
+    default: op

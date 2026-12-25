@@ -1,0 +1,15 @@
+# ============================================================
+# BusinessCore — типы бизнесов
+# owner_share_percent — доля комиссии, которая уходит в сейф владельца
+# tax_percent         — доля комиссии, которая уходит на tax_account
+# Сумма долей не может превышать 100%.
+# ============================================================
+types:
+  casino:
+    display-name: "Казино"
+    owner_share_percent: 90.0
+    tax_percent: 10.0
+  shop:
+    display-name: "Магазин"
+    owner_share_percent: 100.0
+    tax_percent: 0.0

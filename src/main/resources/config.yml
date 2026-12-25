@@ -1,0 +1,44 @@
+# ============================================================
+# BusinessCore — основная конфигурация
+# ============================================================
+
+# Имя виртуального аккаунта PlayerPoints, на который перечисляется налог с комиссий.
+# Аккаунт нужно один раз создать командой: /points account create SERVER_TAX
+tax_account: "SERVER_TAX"
+
+# Налог с продажи бизнеса между игроками (в процентах от цены продажи).
+player_trade_tax_percent: 5.0
+
+# Интервал автосохранения businesses.yml (в секундах, минимум 30).
+autosave_interval_seconds: 300
+
+# Через сколько секунд отменяется ввод цены в чате.
+chat_input_timeout_seconds: 30
+
+# Формат отображения сумм в сообщениях, GUI и плейсхолдерах.
+number_format:
+  # Количество знаков после запятой (0–4).
+  decimals: 2
+  # Разделитель групп разрядов. Оставьте пустым, чтобы отключить группировку.
+  grouping_separator: " "
+
+# Настройки графического меню.
+gui:
+  # Размер главного меню (кратно 9, от 18 до 54).
+  main_size: 45
+  # Размер меню бизнеса (кратно 9, от 27 до 54).
+  business_size: 27
+  # Материал иконки бизнеса в зависимости от типа из types.yml.
+  icons:
+    default: CHEST
+    casino: GOLD_INGOT
+    shop: EMERALD
+
+# Интеграция с CasinoRoulette.
+# Перебираются по порядку; используется первый найденный класс события, у которого
+# есть методы getBusinessId()/businessId() и getCommissionAmount()/commissionAmount().
+casino:
+  event_classes:
+    - "ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent"
+    - "ru.stepanyaa.casinoRoulette.api.event.CasinoCommissionEvent"
+    - "ru.stepanyaa.casinoRoulette.CasinoCommissionEvent"
