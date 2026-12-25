@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.listeners;
+package ru.artemshnip.businesscore.listeners;
 
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
@@ -12,7 +12,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.RegisteredListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.BusinessCore;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;

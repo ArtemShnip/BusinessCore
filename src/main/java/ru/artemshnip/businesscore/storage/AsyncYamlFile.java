@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.storage;
+package ru.artemshnip.businesscore.storage;
 
 import org.slf4j.Logger;
 

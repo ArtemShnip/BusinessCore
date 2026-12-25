@@ -1,11 +1,11 @@
-package ru.stepanyaa.businesscore.placeholder;
+package ru.artemshnip.businesscore.placeholder;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.model.Business;
-import ru.stepanyaa.businesscore.model.BusinessType;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.model.Business;
+import ru.artemshnip.businesscore.model.BusinessType;
 
 /**
  * Расширение PlaceholderAPI: {@code %business_<id>_owner|_balance|_price|_type|_name%}.

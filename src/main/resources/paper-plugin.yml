@@ -1,8 +1,8 @@
 name: BusinessCore
 version: '1.0.0'
-main: ru.stepanyaa.businesscore.BusinessCore
+main: ru.artemshnip.businesscore.BusinessCore
 description: 'Универсальный плагин управления бизнесами: владельцы, сейфы прибыли, продажа между игроками.'
-authors: [stepanyaa]
+authors: [CheekyCat]
 api-version: '26.2'
 
 dependencies:

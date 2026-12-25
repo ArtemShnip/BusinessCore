@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.storage;
+package ru.artemshnip.businesscore.storage;
 
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -6,10 +6,10 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.config.YamlSupport;
-import ru.stepanyaa.businesscore.model.Business;
-import ru.stepanyaa.businesscore.model.BusinessIds;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.config.YamlSupport;
+import ru.artemshnip.businesscore.model.Business;
+import ru.artemshnip.businesscore.model.BusinessIds;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

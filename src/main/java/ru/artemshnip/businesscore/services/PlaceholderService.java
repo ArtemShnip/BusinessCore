@@ -1,11 +1,11 @@
-package ru.stepanyaa.businesscore.services;
+package ru.artemshnip.businesscore.services;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.placeholder.BusinessPlaceholderExpansion;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.placeholder.BusinessPlaceholderExpansion;
 
 import java.util.concurrent.atomic.AtomicLong;
 

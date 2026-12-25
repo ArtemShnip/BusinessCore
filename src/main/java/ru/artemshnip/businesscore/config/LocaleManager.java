@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.config;
+package ru.artemshnip.businesscore.config;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -7,7 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.BusinessCore;
 
 import java.io.IOException;
 import java.nio.file.Files;

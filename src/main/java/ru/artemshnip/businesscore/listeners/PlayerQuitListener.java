@@ -1,9 +1,9 @@
-package ru.stepanyaa.businesscore.listeners;
+package ru.artemshnip.businesscore.listeners;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import ru.stepanyaa.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.BusinessCore;
 
 /**
  * Сброс активного ввода цены при выходе игрока.

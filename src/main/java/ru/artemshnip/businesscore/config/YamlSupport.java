@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.config;
+package ru.artemshnip.businesscore.config;
 
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;

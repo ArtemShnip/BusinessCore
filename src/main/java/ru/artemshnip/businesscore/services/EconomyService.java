@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.services;
+package ru.artemshnip.businesscore.services;
 
 import org.black_ixx.playerpoints.PlayerPoints;
 import org.black_ixx.playerpoints.PlayerPointsAPI;
@@ -6,7 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.BusinessCore;
 
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;

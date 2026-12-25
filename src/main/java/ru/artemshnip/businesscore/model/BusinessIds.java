@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.model;
+package ru.artemshnip.businesscore.model;
 
 import java.util.regex.Pattern;
 

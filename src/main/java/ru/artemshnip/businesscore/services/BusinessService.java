@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.services;
+package ru.artemshnip.businesscore.services;
 
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -7,14 +7,14 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.config.ConfigManager;
-import ru.stepanyaa.businesscore.config.LocaleManager;
-import ru.stepanyaa.businesscore.model.Business;
-import ru.stepanyaa.businesscore.model.BusinessIds;
-import ru.stepanyaa.businesscore.model.BusinessType;
-import ru.stepanyaa.businesscore.storage.BusinessStorage;
-import ru.stepanyaa.businesscore.storage.TypeStorage;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.config.ConfigManager;
+import ru.artemshnip.businesscore.config.LocaleManager;
+import ru.artemshnip.businesscore.model.Business;
+import ru.artemshnip.businesscore.model.BusinessIds;
+import ru.artemshnip.businesscore.model.BusinessType;
+import ru.artemshnip.businesscore.storage.BusinessStorage;
+import ru.artemshnip.businesscore.storage.TypeStorage;
 
 import java.util.Objects;
 import java.util.Set;

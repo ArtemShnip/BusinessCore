@@ -1,5 +1,5 @@
 # Project Memory
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Stack
 - Java: 25 | Paper API: 26.2.build.135-stable | Build: Maven (mvn -q clean package)
@@ -9,7 +9,7 @@ Last updated: 2026-12-25
 - Локальный Maven: C:\Tools\apache-maven-3.10.3\bin\mvn.cmd; JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot
 
 ## Modules
-- BusinessCore (ru.stepanyaa.businesscore) — универсальный плагин бизнесов: владельцы, сейфы, продажа между игроками
+- BusinessCore (ru.artemshnip.businesscore) — универсальный плагин бизнесов: владельцы, сейфы, продажа между игроками
 
 ## Structure
 - BusinessCore.java — главный класс: lifecycle, сервисы, планировщики, команды, слушатели, автосохранение
@@ -38,7 +38,7 @@ Last updated: 2026-12-25
 
 ## Key Decisions
 - [2026-12-25] Paper 26: только getGlobalRegionScheduler()/getAsyncScheduler(), Bukkit.getScheduler() не используется
-- [2026-12-25] CasinoCommissionEvent отсутствует в CasinoRoulette -> рефлексивная привязка по FQCN из config.yml (casino.event_classes), 2 варианта сигнатур
+- [2026-12-26] CasinoRoulette теперь сам эмитит ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent при обмене фишек (buy/sell, ключ settings.business_id, по умолчанию casino_main); рефлексивная привязка по FQCN из config.yml (casino.event_classes) сохранена для совместимости
 - [2026-12-25] PlayerPoints работает с int; дробная часть налога накапливается в BusinessService.taxRemainder
 - [2026-12-25] Налоговый аккаунт создаётся вручную (/points account create SERVER_TAX); при отсутствии — отложенное перечисление + warn в лог
 - [2026-12-25] События чата: io.papermc.paper.event.player.AsyncChatEvent (не PlayerChatEvent)
@@ -51,6 +51,7 @@ Last updated: 2026-12-25
 - [2026-12-25] Создан pom.xml, paper-plugin.yml, config/types/businesses/lang, model/, config/, storage/, все сервисы, BusinessPlaceholderExpansion
 - [2026-12-25] Созданы BusinessCore.java, commands/BusinessCommand.java, listeners/ (Gui, Chat, PlayerQuit, CasinoCommission)
 - [2026-12-25] Сборка mvn -q clean package прошла успешно (JDK 25), jar target/BusinessCore-1.0.0.jar
+- [2026-12-26] Интеграция с казино: CasinoRoulette эмитит CasinoCommissionEvent; BusinessCore получает комиссию через существующий CasinoCommissionListener (без изменений кода)
 
 ## Skill execution context
 Base directory: C:\Users\tjoma\.koda\skills\minecraft

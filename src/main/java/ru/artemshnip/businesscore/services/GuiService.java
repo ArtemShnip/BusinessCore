@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.services;
+package ru.artemshnip.businesscore.services;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -12,13 +12,13 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.config.ConfigManager;
-import ru.stepanyaa.businesscore.config.LocaleManager;
-import ru.stepanyaa.businesscore.model.Business;
-import ru.stepanyaa.businesscore.model.BusinessType;
-import ru.stepanyaa.businesscore.storage.BusinessStorage;
-import ru.stepanyaa.businesscore.storage.TypeStorage;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.config.ConfigManager;
+import ru.artemshnip.businesscore.config.LocaleManager;
+import ru.artemshnip.businesscore.model.Business;
+import ru.artemshnip.businesscore.model.BusinessType;
+import ru.artemshnip.businesscore.storage.BusinessStorage;
+import ru.artemshnip.businesscore.storage.TypeStorage;
 
 import java.util.HashMap;
 import java.util.List;

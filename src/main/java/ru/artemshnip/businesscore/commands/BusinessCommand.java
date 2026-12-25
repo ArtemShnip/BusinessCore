@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.commands;
+package ru.artemshnip.businesscore.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -12,14 +12,14 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.config.ConfigManager;
-import ru.stepanyaa.businesscore.config.LocaleManager;
-import ru.stepanyaa.businesscore.model.Business;
-import ru.stepanyaa.businesscore.model.BusinessType;
-import ru.stepanyaa.businesscore.services.InputService;
-import ru.stepanyaa.businesscore.storage.BusinessStorage;
-import ru.stepanyaa.businesscore.storage.TypeStorage;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.config.ConfigManager;
+import ru.artemshnip.businesscore.config.LocaleManager;
+import ru.artemshnip.businesscore.model.Business;
+import ru.artemshnip.businesscore.model.BusinessType;
+import ru.artemshnip.businesscore.services.InputService;
+import ru.artemshnip.businesscore.storage.BusinessStorage;
+import ru.artemshnip.businesscore.storage.TypeStorage;
 
 import java.util.List;
 

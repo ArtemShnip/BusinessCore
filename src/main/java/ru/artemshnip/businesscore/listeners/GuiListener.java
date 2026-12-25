@@ -1,12 +1,12 @@
-package ru.stepanyaa.businesscore.listeners;
+package ru.artemshnip.businesscore.listeners;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.services.GuiService;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.services.GuiService;
 
 /**
  * Обработка кликов и перетаскивания в GUI бизнесов.

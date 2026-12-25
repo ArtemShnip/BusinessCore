@@ -1,12 +1,12 @@
-package ru.stepanyaa.businesscore.storage;
+package ru.artemshnip.businesscore.storage;
 
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
-import ru.stepanyaa.businesscore.config.YamlSupport;
-import ru.stepanyaa.businesscore.model.BusinessType;
+import ru.artemshnip.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.config.YamlSupport;
+import ru.artemshnip.businesscore.model.BusinessType;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

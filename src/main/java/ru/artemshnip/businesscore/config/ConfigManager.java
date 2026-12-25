@@ -1,4 +1,4 @@
-package ru.stepanyaa.businesscore.config;
+package ru.artemshnip.businesscore.config;
 
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -6,7 +6,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.stepanyaa.businesscore.BusinessCore;
+import ru.artemshnip.businesscore.BusinessCore;
 
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
