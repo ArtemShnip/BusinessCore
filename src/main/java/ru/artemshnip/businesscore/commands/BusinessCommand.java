@@ -91,7 +91,7 @@ public final class BusinessCommand {
                                         StringArgumentType.getString(context, "id")))))
                 .then(Commands.literal("realtor")
                         .then(Commands.literal("menu")
-                                .executes(context -> openMainMenu(context.getSource().getSender())))
+                                .executes(context -> openRealtorMenu(context.getSource().getSender())))
                         .then(Commands.literal("open")
                                 .then(Commands.argument("player", StringArgumentType.word())
                                         .suggests(playerSuggestions)
@@ -299,6 +299,15 @@ public final class BusinessCommand {
         return Command.SINGLE_SUCCESS;
     }
 
+    private int openRealtorMenu(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            locale().send(sender, "error.player-only");
+            return 0;
+        }
+        plugin.getGuiService().openRealtorMenu(player, 0);
+        return Command.SINGLE_SUCCESS;
+    }
+
     private int openBusinessMenu(CommandSender sender, String businessId) {
         if (!(sender instanceof Player player)) {
             locale().send(sender, "error.player-only");
@@ -327,7 +336,7 @@ public final class BusinessCommand {
             locale().send(sender, "error.player-not-found", tag("player", targetName));
             return 0;
         }
-        plugin.getGuiService().openMainMenu(target, 0);
+        plugin.getGuiService().openRealtorMenu(target, 0);
         return Command.SINGLE_SUCCESS;
     }
 

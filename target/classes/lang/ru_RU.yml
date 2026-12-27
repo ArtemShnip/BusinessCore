@@ -46,6 +46,7 @@ success:
   collected: "<green>Вы забрали <yellow><amount></yellow> из сейфа бизнеса <yellow><business></yellow>.</green>"
   bought-from-server: "<green>Вы купили бизнес <yellow><business></yellow> у сервера за <yellow><price></yellow>.</green>"
   sold-to-server: "<green>Вы продали бизнес <yellow><business></yellow> серверу за <yellow><price></yellow>.</green>"
+  auto-sold-inactive: "<yellow>Бизнес <gold><business></gold> автоматически продан серверу: прибыль не забиралась <yellow><days></yellow> дн.</yellow>"
   bought-from-player: "<green>Вы купили бизнес <yellow><business></yellow> у игрока <yellow><seller></yellow> за <yellow><price></yellow>.</green>"
   sold-to-player: "<green>Вы продали бизнес <yellow><business></yellow> игроку <yellow><buyer></yellow> за <yellow><price></yellow> (налог: <yellow><tax></yellow>, на счёт: <yellow><net></yellow>).</green>"
   safe-paid: "<green>Вам выплачено <yellow><amount></yellow> из сейфа бизнеса <yellow><business></yellow> (смена владельца).</green>"
@@ -117,6 +118,11 @@ gui:
       name: "<gold>Страница <white><page></white>/<white><pages></white></gold>"
       lore:
         - "<gray>Всего бизнесов: <white><count></white></gray>"
+    realtor-info:
+      name: "<yellow>Правила бизнеса</yellow>"
+      lore:
+        - "<gray>Если не забирать прибыль из сейфа <yellow><days></yellow> дней</gray>"
+        - "<gray>(2 недели), бизнес будет продан серверу.</gray>"
     button:
       prev:
         name: "<yellow>« Назад</yellow>"

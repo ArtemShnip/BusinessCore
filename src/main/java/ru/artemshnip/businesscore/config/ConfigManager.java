@@ -27,6 +27,7 @@ public final class ConfigManager {
     private static final double DEFAULT_TRADE_TAX = 5.0D;
     private static final int DEFAULT_AUTOSAVE_SECONDS = 300;
     private static final int DEFAULT_MAX_BUSINESSES_PER_PLAYER = 1;
+    private static final int DEFAULT_INACTIVE_SELL_DAYS = 14;
     private static final int DEFAULT_INPUT_TIMEOUT_SECONDS = 30;
     private static final List<String> DEFAULT_CASINO_EVENT_CLASSES = List.of(
             "ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent",
@@ -39,6 +40,7 @@ public final class ConfigManager {
     private volatile double playerTradeTaxPercent = DEFAULT_TRADE_TAX;
     private volatile int autosaveIntervalSeconds = DEFAULT_AUTOSAVE_SECONDS;
     private volatile int maxBusinessesPerPlayer = DEFAULT_MAX_BUSINESSES_PER_PLAYER;
+    private volatile int inactiveSellDays = DEFAULT_INACTIVE_SELL_DAYS;
     private volatile int chatInputTimeoutSeconds = DEFAULT_INPUT_TIMEOUT_SECONDS;
     private volatile int decimals = 2;
     private volatile String groupingSeparator = " ";
@@ -72,6 +74,7 @@ public final class ConfigManager {
         this.autosaveIntervalSeconds = Math.max(30,
                 config.getInt("autosave_interval_seconds", DEFAULT_AUTOSAVE_SECONDS));
         this.maxBusinessesPerPlayer = config.getInt("max_businesses_per_player", DEFAULT_MAX_BUSINESSES_PER_PLAYER);
+        this.inactiveSellDays = Math.max(0, config.getInt("inactive_sell_days", DEFAULT_INACTIVE_SELL_DAYS));
         this.chatInputTimeoutSeconds = Math.max(5,
                 config.getInt("chat_input_timeout_seconds", DEFAULT_INPUT_TIMEOUT_SECONDS));
         this.decimals = (int) clamp(config.getInt("number_format.decimals", 2), 0, 4);
@@ -139,6 +142,14 @@ public final class ConfigManager {
      */
     public int getMaxBusinessesPerPlayer() {
         return maxBusinessesPerPlayer;
+    }
+
+    /**
+     * Через сколько дней без забора прибыли из сейфа бизнес автоматически продаётся
+     * серверу. Значение {@code <= 0} отключает автопродажу.
+     */
+    public int getInactiveSellDays() {
+        return inactiveSellDays;
     }
 
     public int getChatInputTimeoutSeconds() {

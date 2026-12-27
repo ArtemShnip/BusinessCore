@@ -30,6 +30,8 @@ import java.util.Map;
 public final class GuiService {
 
     private static final int NAV_ROW = 9;
+    private static final int NAV_SLOT_NEXT = 3;
+    private static final int NAV_SLOT_REALTOR_INFO = 1;
     private static final int SLOT_BACK = 5;
     private static final int SLOT_INFO = 4;
     private static final int SLOT_PRIMARY = 10;
@@ -48,13 +50,25 @@ public final class GuiService {
     // ------------------------------------------------------------------
 
     public void openMainMenu(Player player, int page) {
+        openMainMenu(player, page, false);
+    }
+
+    /**
+     * Меню риелтора: тот же список бизнесов, но с информационной иконкой
+     * в правом нижнем углу.
+     */
+    public void openRealtorMenu(Player player, int page) {
+        openMainMenu(player, page, true);
+    }
+
+    private void openMainMenu(Player player, int page, boolean realtor) {
         List<Business> businesses = storage().sorted();
         int size = config().getGuiMainSize();
         int contentSlots = size - NAV_ROW;
         int pages = Math.max(1, (int) Math.ceil(businesses.size() / (double) contentSlots));
         int safePage = Math.max(0, Math.min(page, pages - 1));
 
-        MenuHolder holder = new MenuHolder(MenuType.MAIN, null, safePage);
+        MenuHolder holder = new MenuHolder(MenuType.MAIN, null, safePage, realtor);
         Component title = locale().get("gui.main.title",
                 tag("page", String.valueOf(safePage + 1)),
                 tag("pages", String.valueOf(pages)));
@@ -75,8 +89,11 @@ public final class GuiService {
         }
         inventory.setItem(size - 5, pageIndicator(safePage + 1, pages, businesses.size()));
         if (safePage + 1 < pages) {
-            inventory.setItem(size - 1,
+            inventory.setItem(size - NAV_SLOT_NEXT,
                     button(Material.ARROW, "gui.main.button.next.name", "gui.main.button.next.lore"));
+        }
+        if (realtor) {
+            inventory.setItem(size - NAV_SLOT_REALTOR_INFO, realtorInfoItem());
         }
 
         player.openInventory(inventory);
@@ -87,13 +104,17 @@ public final class GuiService {
     // ------------------------------------------------------------------
 
     public void openBusinessMenu(Player player, String businessId) {
+        openBusinessMenu(player, businessId, false);
+    }
+
+    public void openBusinessMenu(Player player, String businessId, boolean realtor) {
         Business business = storage().get(businessId);
         if (business == null) {
             locale().send(player, "error.business-not-found", tag("id", String.valueOf(businessId)));
             return;
         }
         int size = config().getGuiBusinessSize();
-        MenuHolder holder = new MenuHolder(MenuType.BUSINESS, business.getId(), 0);
+        MenuHolder holder = new MenuHolder(MenuType.BUSINESS, business.getId(), 0, realtor);
         Component title = locale().get("gui.business.title", tag("business", business.getName()));
         Inventory inventory = Bukkit.createInventory(holder, size, title);
         holder.setInventory(inventory);
@@ -112,7 +133,6 @@ public final class GuiService {
             }
             inventory.setItem(SLOT_SECONDARY, typeInfoItem(business));
         } else if (viewerIsOwner) {
-            inventory.setItem(SLOT_PRIMARY, collectItem(business));
             inventory.setItem(SLOT_SECONDARY, setPriceItem(business));
             if (business.getServerSellPrice() > 0.0D) {
                 inventory.setItem(SLOT_TERTIARY, sellServerItem(business));
@@ -167,17 +187,20 @@ public final class GuiService {
     private void handleMainClick(Player player, MenuHolder holder, int slot, int size) {
         if (slot == size - NAV_ROW) {
             if (holder.getPage() > 0) {
-                openMainMenu(player, holder.getPage() - 1);
+                openMainMenu(player, holder.getPage() - 1, holder.isRealtor());
             }
             return;
         }
-        if (slot == size - 1) {
-            openMainMenu(player, holder.getPage() + 1);
+        if (slot == size - NAV_SLOT_NEXT) {
+            openMainMenu(player, holder.getPage() + 1, holder.isRealtor());
+            return;
+        }
+        if (slot == size - NAV_SLOT_REALTOR_INFO) {
             return;
         }
         String businessId = holder.getBinding(slot);
         if (businessId != null) {
-            openBusinessMenu(player, businessId);
+            openBusinessMenu(player, businessId, holder.isRealtor());
         }
     }
 
@@ -189,7 +212,7 @@ public final class GuiService {
             return;
         }
         if (slot == size - SLOT_BACK) {
-            openMainMenu(player, 0);
+            openMainMenu(player, 0, holder.isRealtor());
             return;
         }
 
@@ -200,14 +223,11 @@ public final class GuiService {
             if (serverOwned) {
                 if (business.getServerBuyPrice() > 0.0D) {
                     plugin.getBusinessService().buyFromServer(player, businessId);
-                    reopen(player, businessId);
+                    reopen(player, businessId, holder.isRealtor());
                 }
-            } else if (viewerIsOwner) {
-                plugin.getBusinessService().collect(player, businessId);
-                reopen(player, businessId);
-            } else if (business.getPlayerSellPrice() > 0.0D) {
+            } else if (!viewerIsOwner && business.getPlayerSellPrice() > 0.0D) {
                 plugin.getBusinessService().buyFromPlayer(player, businessId);
-                reopen(player, businessId);
+                reopen(player, businessId, holder.isRealtor());
             }
             return;
         }
@@ -221,19 +241,19 @@ public final class GuiService {
         if (slot == SLOT_TERTIARY) {
             if (!serverOwned && viewerIsOwner && business.getServerSellPrice() > 0.0D) {
                 plugin.getBusinessService().sellToServer(player, businessId);
-                reopen(player, businessId);
+                reopen(player, businessId, holder.isRealtor());
             }
             return;
         }
         if (slot == SLOT_QUATERNARY) {
             if (!serverOwned && viewerIsOwner && business.getPlayerSellPrice() > 0.0D) {
                 plugin.getBusinessService().clearPlayerSellPrice(player, businessId);
-                reopen(player, businessId);
+                reopen(player, businessId, holder.isRealtor());
             }
         }
     }
 
-    private void reopen(Player player, String businessId) {
+    private void reopen(Player player, String businessId, boolean realtor) {
         if (!player.isOnline()) {
             return;
         }
@@ -242,9 +262,9 @@ public final class GuiService {
                 return;
             }
             if (storage().get(businessId) != null) {
-                openBusinessMenu(player, businessId);
+                openBusinessMenu(player, businessId, realtor);
             } else {
-                openMainMenu(player, 0);
+                openMainMenu(player, 0, realtor);
             }
         });
     }
@@ -368,18 +388,6 @@ public final class GuiService {
         return item;
     }
 
-    private ItemStack collectItem(Business business) {
-        ItemStack item = new ItemStack(Material.CHEST);
-        ItemMeta meta = item.getItemMeta();
-        if (meta != null) {
-            meta.displayName(locale().get("gui.business.collect.name"));
-            meta.lore(locale().getList("gui.business.collect.lore",
-                    tag("balance", config().formatAmount(business.getSafeBalance()))));
-            item.setItemMeta(meta);
-        }
-        return item;
-    }
-
     private ItemStack setPriceItem(Business business) {
         ItemStack item = new ItemStack(Material.NAME_TAG);
         ItemMeta meta = item.getItemMeta();
@@ -421,6 +429,18 @@ public final class GuiService {
         if (meta != null) {
             meta.displayName(locale().get(nameKey + ".name"));
             meta.lore(locale().getList(nameKey + ".lore"));
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    private ItemStack realtorInfoItem() {
+        ItemStack item = new ItemStack(Material.CLOCK);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(locale().get("gui.main.realtor-info.name"));
+            meta.lore(locale().getList("gui.main.realtor-info.lore",
+                    tag("days", String.valueOf(config().getInactiveSellDays()))));
             item.setItemMeta(meta);
         }
         return item;
@@ -499,13 +519,15 @@ public final class GuiService {
         private final MenuType type;
         private final String businessId;
         private final int page;
+        private final boolean realtor;
         private final Map<Integer, String> bindings = new HashMap<>();
         private Inventory inventory;
 
-        public MenuHolder(MenuType type, String businessId, int page) {
+        public MenuHolder(MenuType type, String businessId, int page, boolean realtor) {
             this.type = type;
             this.businessId = businessId;
             this.page = page;
+            this.realtor = realtor;
         }
 
         public void setInventory(@NotNull Inventory inventory) {
@@ -530,6 +552,10 @@ public final class GuiService {
 
         public int getPage() {
             return page;
+        }
+
+        public boolean isRealtor() {
+            return realtor;
         }
 
         @Override

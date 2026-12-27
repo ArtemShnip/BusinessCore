@@ -62,9 +62,12 @@ public final class BusinessStorage {
             config = new YamlConfiguration();
         }
         businesses.clear();
-        parse(config);
+        boolean timestampsFilled = parse(config);
         if (existed) {
             LOGGER.info("Загружено бизнесов: {}", businesses.size());
+            if (timestampsFilled) {
+                saveAsync();
+            }
         } else {
             saveAsync();
             LOGGER.info("Файл {} не найден — создан из ресурсов JAR ({} бизнесов).", file.getFileName(),
@@ -72,7 +75,13 @@ public final class BusinessStorage {
         }
     }
 
-    private void parse(YamlConfiguration config) {
+    /**
+     * @return {@code true}, если у некоторых бизнесов отсутствовало время
+     *         последнего сбора
+     *         и оно было заполнено текущим временем
+     */
+    private boolean parse(YamlConfiguration config) {
+        boolean timestampsFilled = false;
         for (String key : config.getKeys(false)) {
             ConfigurationSection section = config.getConfigurationSection(key);
             if (section == null) {
@@ -103,6 +112,12 @@ public final class BusinessStorage {
                 }
             }
 
+            long lastCollectAt = section.getLong("last_collect_at", 0L);
+            if (lastCollectAt <= 0L) {
+                lastCollectAt = System.currentTimeMillis();
+                timestampsFilled = true;
+            }
+
             Business business = new Business(
                     key,
                     typeId.toLowerCase(Locale.ROOT),
@@ -112,9 +127,11 @@ public final class BusinessStorage {
                     section.getDouble("server_buy_price", 0.0D),
                     section.getDouble("server_sell_price", 0.0D),
                     section.getDouble("player_sell_price", 0.0D),
-                    section.getDouble("safe_balance", 0.0D));
+                    section.getDouble("safe_balance", 0.0D),
+                    lastCollectAt);
             businesses.put(key, business);
         }
+        return timestampsFilled;
     }
 
     private static String resolveOwnerName(UUID owner) {
@@ -197,6 +214,7 @@ public final class BusinessStorage {
                     ? (long) business.getPlayerSellPrice()
                     : business.getPlayerSellPrice());
             config.set(path + ".safe_balance", business.getSafeBalance());
+            config.set(path + ".last_collect_at", business.getLastCollectAt());
         }
         return config;
     }

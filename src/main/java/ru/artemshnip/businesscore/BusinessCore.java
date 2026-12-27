@@ -44,6 +44,7 @@ public final class BusinessCore extends JavaPlugin {
     private PlaceholderService placeholderService;
     private CasinoCommissionListener casinoListener;
     private volatile ScheduledTask autosaveTask;
+    private volatile ScheduledTask inactivityTask;
 
     @Override
     public void onEnable() {
@@ -80,6 +81,7 @@ public final class BusinessCore extends JavaPlugin {
         registerListeners();
         registerCommands();
         startAutosave();
+        startInactivityTask();
 
         LOGGER.info("BusinessCore включён за {} мс (бизнесов: {}, типов: {}).",
                 System.currentTimeMillis() - started, businessStorage.size(), typeStorage.size());
@@ -119,6 +121,24 @@ public final class BusinessCore extends JavaPlugin {
         startAutosave();
     }
 
+    private void startInactivityTask() {
+        long period = 20L * 60L * 5L;
+        this.inactivityTask = getServer().getGlobalRegionScheduler().runAtFixedRate(this, task -> {
+            if (businessService != null) {
+                businessService.processInactiveBusinesses();
+            }
+        }, period, period);
+    }
+
+    private void restartInactivityTask() {
+        ScheduledTask previous = this.inactivityTask;
+        this.inactivityTask = null;
+        if (previous != null) {
+            previous.cancel();
+        }
+        startInactivityTask();
+    }
+
     /**
      * Полная перезагрузка конфигурации, локализации и данных (команда /business
      * reload).
@@ -133,6 +153,7 @@ public final class BusinessCore extends JavaPlugin {
         businessService.resetRuntimeState();
         restartCasinoListener();
         restartAutosave();
+        restartInactivityTask();
     }
 
     private void restartCasinoListener() {
@@ -154,6 +175,11 @@ public final class BusinessCore extends JavaPlugin {
         this.autosaveTask = null;
         if (task != null) {
             task.cancel();
+        }
+        ScheduledTask inactivity = this.inactivityTask;
+        this.inactivityTask = null;
+        if (inactivity != null) {
+            inactivity.cancel();
         }
         if (casinoListener != null) {
             casinoListener.unregister();

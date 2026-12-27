@@ -24,8 +24,8 @@ Last updated: 2026-12-26
 - storage/AsyncYamlFile.java — single-thread Executor + CompletableFuture, .tmp -> ATOMIC_MOVE, flushSync()
 - storage/BusinessStorage.java / TypeStorage.java — ConcurrentHashMap, snapshot(), markDirtyAndScheduleSave(), flushSync()
 - services/EconomyService.java — PlayerPoints (int-суммы), creditTax/flushPendingTax/ensureTaxAccount (async)
-- services/BusinessService.java — сделки, 6-шаговая смена владельца, addCommission(businessId, amount)
-- services/GuiService.java — 2-уровневое GUI, MenuHolder implements InventoryHolder
+- services/BusinessService.java — сделки, 6-шаговая смена владельца, addCommission(businessId, amount), processInactiveBusinesses()/forceSellToServer()
+- services/GuiService.java — 2-уровневое GUI, MenuHolder(type, businessId, page, realtor) implements InventoryHolder; openRealtorMenu()
 - services/InputService.java — ввод цены в чат (AsyncChatEvent) + Folia-таймаут
 - services/PlaceholderService.java — регистрация BusinessPlaceholderExpansion
 - placeholder/BusinessPlaceholderExpansion.java — %business_<id>_owner|_balance|_price|_type|_name%
@@ -37,6 +37,9 @@ Last updated: 2026-12-26
 - /business create|delete|list|info|setowner|setprice|reload|givemoney — permission business.admin
 
 ## Key Decisions
+- [2026-12-27] Автопродажа бизнеса серверу: config.yml inactive_sell_days (по умолчанию 14, <=0 — отключено); Business.lastCollectAt (businesses.yml last_collect_at) обновляется при collect/смене владельца/создании; проверка раз в 5 минут (BusinessCore.startInactivityTask), выплата сейфа + server_sell_price владельцу
+- [2026-12-27] Меню риелтора (/business realtor menu|open) отличается от /business menu флагом realtor в MenuHolder: внизу справа (size-1) иконка CLOCK с лором про 2 недели; кнопка next перенесена на size-3
+- [2026-12-27] Кнопка «Забрать прибыль» полностью убрана из GUI (/business menu и меню риелтора); забор прибыли остаётся только командой /business collect <id>
 - [2026-12-27] Лимит бизнесов на игрока: config.yml max_businesses_per_player (по умолчанию 1, <=0 — без лимита), проверка в BusinessService.buyFromServer/buyFromPlayer, сообщение error.business-limit-reached
 - [2026-12-25] Paper 26: только getGlobalRegionScheduler()/getAsyncScheduler(), Bukkit.getScheduler() не используется
 - [2026-12-26] CasinoRoulette теперь сам эмитит ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent при обмене фишек (buy/sell, ключ settings.business_id, по умолчанию casino_main); рефлексивная привязка по FQCN из config.yml (casino.event_classes) сохранена для совместимости
@@ -49,11 +52,11 @@ Last updated: 2026-12-26
 - [2026-12-25] Класс события казино ищется во всех classloader'ах плагинов; повторная попытка по PluginEnableEvent
 
 ## Recent Changes
+- [2026-12-27] Добавлена автопродажа бизнеса серверу через 14 дней без забора прибыли (inactive_sell_days, last_collect_at, задача раз в 5 минут)
+- [2026-12-27] В меню риелтора добавлена иконка-подсказка внизу справа (size-1), next перенесён на size-3; флаг realtor возвращён в MenuHolder
+- [2026-12-27] Кнопка «Забрать прибыль» убрана из обычного /business menu и меню риелтора (GuiService); /business collect сохранён
 - [2026-12-27] Добавлен лимит бизнесов у игрока: max_businesses_per_player, BusinessStorage.countByOwner, error.business-limit-reached
-- [2026-12-25] Создан pom.xml, paper-plugin.yml, config/types/businesses/lang, model/, config/, storage/, все сервисы, BusinessPlaceholderExpansion
-- [2026-12-25] Созданы BusinessCore.java, commands/BusinessCommand.java, listeners/ (Gui, Chat, PlayerQuit, CasinoCommission)
-- [2026-12-25] Сборка mvn -q clean package прошла успешно (JDK 25), jar target/BusinessCore-1.0.0.jar
-- [2026-12-26] Интеграция с казино: CasinoRoulette эмитит CasinoCommissionEvent; BusinessCore получает комиссию через существующий CasinoCommissionListener (без изменений кода)
+- [2026-12-26] Интеграция с казино: CasinoRoulette эмитит CasinoCommissionEvent; BusinessCore получает комиссию через существующий CasinoCommissionListener
 
 ## Skill execution context
 Base directory: C:\Users\tjoma\.koda\skills\minecraft

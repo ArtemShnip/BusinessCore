@@ -5,7 +5,8 @@ import java.util.UUID;
 
 /**
  * Бизнес. Мутации выполняются только на основном потоке сервера,
- * чтение (в том числе из PlaceholderAPI с других потоков) безопасно благодаря volatile-полям.
+ * чтение (в том числе из PlaceholderAPI с других потоков) безопасно благодаря
+ * volatile-полям.
  */
 public final class Business {
 
@@ -22,9 +23,12 @@ public final class Business {
     private volatile double serverSellPrice;
     private volatile double playerSellPrice;
     private volatile double safeBalance;
+    /** Время последнего забора прибыли из сейфа (epoch millis). */
+    private volatile long lastCollectAt;
 
     public Business(String id, String typeId, String name, UUID owner, String ownerName,
-                    double serverBuyPrice, double serverSellPrice, double playerSellPrice, double safeBalance) {
+            double serverBuyPrice, double serverSellPrice, double playerSellPrice, double safeBalance,
+            long lastCollectAt) {
         this.id = Objects.requireNonNull(id, "id");
         this.typeId = Objects.requireNonNull(typeId, "typeId");
         this.name = Objects.requireNonNull(name, "name");
@@ -34,6 +38,7 @@ public final class Business {
         this.serverSellPrice = Math.max(0.0D, serverSellPrice);
         this.playerSellPrice = Math.max(0.0D, playerSellPrice);
         this.safeBalance = Math.max(0.0D, safeBalance);
+        this.lastCollectAt = Math.max(0L, lastCollectAt);
     }
 
     public String getId() {
@@ -110,5 +115,13 @@ public final class Business {
             return;
         }
         this.safeBalance = Math.max(0.0D, this.safeBalance + amount);
+    }
+
+    public long getLastCollectAt() {
+        return lastCollectAt;
+    }
+
+    public void setLastCollectAt(long lastCollectAt) {
+        this.lastCollectAt = Math.max(0L, lastCollectAt);
     }
 }

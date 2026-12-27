@@ -102,6 +102,7 @@ public final class BusinessService {
             return false;
         }
         business.setSafeBalance(Math.max(0.0D, safe - payout));
+        business.setLastCollectAt(System.currentTimeMillis());
         refreshPlaceholders(business);
         storage().markDirtyAndScheduleSave();
         locale().send(player, "success.collected",
@@ -368,7 +369,7 @@ public final class BusinessService {
         }
 
         Business business = new Business(businessId, type.id(), trimmedName,
-                null, Business.SERVER_OWNER, 0.0D, 0.0D, 0.0D, 0.0D);
+                null, Business.SERVER_OWNER, 0.0D, 0.0D, 0.0D, 0.0D, System.currentTimeMillis());
         storage().put(business);
         storage().markDirtyAndScheduleSave();
         locale().send(sender, "success.created", tag("id", businessId));
@@ -533,6 +534,76 @@ public final class BusinessService {
     }
 
     // ------------------------------------------------------------------
+    // Автопродажа неактивных бизнесов
+    // ------------------------------------------------------------------
+
+    /**
+     * Проверяет бизнесы, владельцы которых не забирали прибыль из сейфа дольше
+     * настроенного срока, и автоматически продаёт такие бизнесы серверу.
+     * Вызывается только на основном потоке (по таймеру).
+     */
+    public void processInactiveBusinesses() {
+        int days = config().getInactiveSellDays();
+        if (days <= 0) {
+            return;
+        }
+        long threshold = days * 24L * 60L * 60L * 1000L;
+        long now = System.currentTimeMillis();
+        for (Business business : storage().all()) {
+            if (business.isServerOwned()) {
+                continue;
+            }
+            long lastCollectAt = business.getLastCollectAt();
+            if (lastCollectAt <= 0L) {
+                business.setLastCollectAt(now);
+                storage().markDirtyAndScheduleSave();
+                continue;
+            }
+            if (now - lastCollectAt < threshold) {
+                continue;
+            }
+            forceSellToServer(business, days);
+        }
+    }
+
+    /**
+     * Принудительная продажа бизнеса серверу (за неактивность владельца):
+     * владельцу выплачивается сейф и цена выкупа сервером (если установлена),
+     * бизнес переходит серверу.
+     */
+    private void forceSellToServer(Business business, int days) {
+        UUID owner = business.getOwner();
+        if (owner == null) {
+            return;
+        }
+        String ownerName = business.getOwnerName();
+
+        // 1-2. выплата сейфа владельцу
+        if (!payoutSafeToOwner(business)) {
+            LOGGER.warn("Автопродажа бизнеса '{}' отложена: не удалось выплатить сейф владельцу {}.",
+                    business.getId(), owner);
+            return;
+        }
+        // 3. выплата цены выкупа сервером (если установлена)
+        int price = toPoints(business.getServerSellPrice());
+        if (price > 0 && !economy().give(owner, price)) {
+            LOGGER.warn("Не удалось выплатить {} за автопродажу бизнеса '{}' владельцу {}.",
+                    price, business.getId(), owner);
+        }
+        // 4-6. смена владельца
+        applyOwner(business, null, Business.SERVER_OWNER);
+
+        Player onlineOwner = Bukkit.getPlayer(owner);
+        if (onlineOwner != null) {
+            locale().send(onlineOwner, "success.auto-sold-inactive",
+                    tag("business", business.getName()),
+                    tag("days", String.valueOf(days)));
+        }
+        LOGGER.info("Бизнес '{}' автоматически продан серверу: владелец {} ({}) не забирал прибыль {} дн.",
+                business.getId(), ownerName, owner, days);
+    }
+
+    // ------------------------------------------------------------------
     // Смена владельца
     // ------------------------------------------------------------------
 
@@ -575,6 +646,7 @@ public final class BusinessService {
     private void applyOwner(Business business, UUID owner, String ownerName) {
         business.setOwner(owner, ownerName);
         business.setPlayerSellPrice(0.0D);
+        business.setLastCollectAt(System.currentTimeMillis());
         refreshPlaceholders(business);
         storage().markDirtyAndScheduleSave();
     }
