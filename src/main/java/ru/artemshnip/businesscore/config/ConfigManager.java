@@ -26,18 +26,19 @@ public final class ConfigManager {
 
     private static final double DEFAULT_TRADE_TAX = 5.0D;
     private static final int DEFAULT_AUTOSAVE_SECONDS = 300;
+    private static final int DEFAULT_MAX_BUSINESSES_PER_PLAYER = 1;
     private static final int DEFAULT_INPUT_TIMEOUT_SECONDS = 30;
     private static final List<String> DEFAULT_CASINO_EVENT_CLASSES = List.of(
             "ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent",
             "ru.stepanyaa.casinoRoulette.api.event.CasinoCommissionEvent",
-            "ru.stepanyaa.casinoRoulette.CasinoCommissionEvent"
-    );
+            "ru.stepanyaa.casinoRoulette.CasinoCommissionEvent");
 
     private final BusinessCore plugin;
 
     private volatile String taxAccount = "SERVER_TAX";
     private volatile double playerTradeTaxPercent = DEFAULT_TRADE_TAX;
     private volatile int autosaveIntervalSeconds = DEFAULT_AUTOSAVE_SECONDS;
+    private volatile int maxBusinessesPerPlayer = DEFAULT_MAX_BUSINESSES_PER_PLAYER;
     private volatile int chatInputTimeoutSeconds = DEFAULT_INPUT_TIMEOUT_SECONDS;
     private volatile int decimals = 2;
     private volatile String groupingSeparator = " ";
@@ -51,7 +52,8 @@ public final class ConfigManager {
     }
 
     /**
-     * Загружает (или перезагружает) config.yml, дополняя его новыми ключами из ресурсов JAR.
+     * Загружает (или перезагружает) config.yml, дополняя его новыми ключами из
+     * ресурсов JAR.
      */
     public void load() {
         plugin.saveDefaultConfig();
@@ -65,9 +67,13 @@ public final class ConfigManager {
 
         String rawTaxAccount = config.getString("tax_account", "SERVER_TAX");
         this.taxAccount = rawTaxAccount == null || rawTaxAccount.isBlank() ? "SERVER_TAX" : rawTaxAccount.trim();
-        this.playerTradeTaxPercent = clamp(config.getDouble("player_trade_tax_percent", DEFAULT_TRADE_TAX), 0.0D, 100.0D);
-        this.autosaveIntervalSeconds = Math.max(30, config.getInt("autosave_interval_seconds", DEFAULT_AUTOSAVE_SECONDS));
-        this.chatInputTimeoutSeconds = Math.max(5, config.getInt("chat_input_timeout_seconds", DEFAULT_INPUT_TIMEOUT_SECONDS));
+        this.playerTradeTaxPercent = clamp(config.getDouble("player_trade_tax_percent", DEFAULT_TRADE_TAX), 0.0D,
+                100.0D);
+        this.autosaveIntervalSeconds = Math.max(30,
+                config.getInt("autosave_interval_seconds", DEFAULT_AUTOSAVE_SECONDS));
+        this.maxBusinessesPerPlayer = config.getInt("max_businesses_per_player", DEFAULT_MAX_BUSINESSES_PER_PLAYER);
+        this.chatInputTimeoutSeconds = Math.max(5,
+                config.getInt("chat_input_timeout_seconds", DEFAULT_INPUT_TIMEOUT_SECONDS));
         this.decimals = (int) clamp(config.getInt("number_format.decimals", 2), 0, 4);
 
         String separator = config.getString("number_format.grouping_separator", " ");
@@ -83,7 +89,8 @@ public final class ConfigManager {
                 String materialName = iconSection.getString(key, "");
                 Material material = materialName == null ? null : Material.matchMaterial(materialName);
                 if (material == null || !material.isItem()) {
-                    LOGGER.warn("Неизвестный материал иконки GUI '{}' для ключа '{}' — использован CHEST", materialName, key);
+                    LOGGER.warn("Неизвестный материал иконки GUI '{}' для ключа '{}' — использован CHEST", materialName,
+                            key);
                     continue;
                 }
                 icons.put(key.toLowerCase(Locale.ROOT), material);
@@ -124,6 +131,14 @@ public final class ConfigManager {
 
     public int getAutosaveIntervalSeconds() {
         return autosaveIntervalSeconds;
+    }
+
+    /**
+     * Максимум бизнесов у одного игрока. Значение {@code <= 0} означает отсутствие
+     * ограничения.
+     */
+    public int getMaxBusinessesPerPlayer() {
+        return maxBusinessesPerPlayer;
     }
 
     public int getChatInputTimeoutSeconds() {

@@ -28,6 +28,7 @@ error:
   not-owner: "<red>Вы не владелец этого бизнеса.</red>"
   already-owner: "<red>Вы уже владеете этим бизнесом.</red>"
   same-owner: "<red>Этот игрок уже является владельцем бизнеса.</red>"
+  business-limit-reached: "<red>У вас уже максимальное количество бизнесов (<yellow><max></yellow>).</red>"
   not-owned-by-server: "<red>Этот бизнес не принадлежит серверу.</red>"
   not-for-sale: "<red>Этот бизнес не продаётся.</red>"
   server-not-buying: "<red>Сервер не выкупает этот бизнес (цена продажи серверу не установлена).</red>"

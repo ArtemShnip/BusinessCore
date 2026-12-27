@@ -9,6 +9,9 @@ tax_account: "SERVER_TAX"
 # Налог с продажи бизнеса между игроками (в процентах от цены продажи).
 player_trade_tax_percent: 5.0
 
+# Максимум бизнесов у одного игрока (0 или меньше — без ограничения).
+max_businesses_per_player: 1
+
 # Интервал автосохранения businesses.yml (в секундах, минимум 30).
 autosave_interval_seconds: 300
 

@@ -123,6 +123,9 @@ public final class BusinessService {
             locale().send(buyer, "error.not-owned-by-server");
             return false;
         }
+        if (!hasFreeBusinessSlot(buyer)) {
+            return false;
+        }
         int price = toPoints(business.getServerBuyPrice());
         if (price <= 0) {
             locale().send(buyer, "error.not-for-sale");
@@ -212,6 +215,9 @@ public final class BusinessService {
         }
         if (business.isOwner(buyer.getUniqueId())) {
             locale().send(buyer, "error.already-owner");
+            return false;
+        }
+        if (!hasFreeBusinessSlot(buyer)) {
             return false;
         }
         int price = toPoints(business.getPlayerSellPrice());
@@ -575,6 +581,23 @@ public final class BusinessService {
 
     private void refreshPlaceholders(Business business) {
         plugin.getPlaceholderService().refresh();
+    }
+
+    /**
+     * Проверяет лимит бизнесов у игрока. При превышении отправляет сообщение об
+     * ошибке.
+     */
+    private boolean hasFreeBusinessSlot(Player player) {
+        int limit = config().getMaxBusinessesPerPlayer();
+        if (limit <= 0) {
+            return true;
+        }
+        int owned = storage().countByOwner(player.getUniqueId());
+        if (owned >= limit) {
+            locale().send(player, "error.business-limit-reached", tag("max", String.valueOf(limit)));
+            return false;
+        }
+        return true;
     }
 
     private Business requireBusiness(CommandSender sender, String businessId) {

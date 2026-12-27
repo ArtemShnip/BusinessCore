@@ -37,6 +37,7 @@ Last updated: 2026-12-26
 - /business create|delete|list|info|setowner|setprice|reload|givemoney — permission business.admin
 
 ## Key Decisions
+- [2026-12-27] Лимит бизнесов на игрока: config.yml max_businesses_per_player (по умолчанию 1, <=0 — без лимита), проверка в BusinessService.buyFromServer/buyFromPlayer, сообщение error.business-limit-reached
 - [2026-12-25] Paper 26: только getGlobalRegionScheduler()/getAsyncScheduler(), Bukkit.getScheduler() не используется
 - [2026-12-26] CasinoRoulette теперь сам эмитит ru.stepanyaa.casinoRoulette.events.CasinoCommissionEvent при обмене фишек (buy/sell, ключ settings.business_id, по умолчанию casino_main); рефлексивная привязка по FQCN из config.yml (casino.event_classes) сохранена для совместимости
 - [2026-12-25] PlayerPoints работает с int; дробная часть налога накапливается в BusinessService.taxRemainder
@@ -48,6 +49,7 @@ Last updated: 2026-12-26
 - [2026-12-25] Класс события казино ищется во всех classloader'ах плагинов; повторная попытка по PluginEnableEvent
 
 ## Recent Changes
+- [2026-12-27] Добавлен лимит бизнесов у игрока: max_businesses_per_player, BusinessStorage.countByOwner, error.business-limit-reached
 - [2026-12-25] Создан pom.xml, paper-plugin.yml, config/types/businesses/lang, model/, config/, storage/, все сервисы, BusinessPlaceholderExpansion
 - [2026-12-25] Созданы BusinessCore.java, commands/BusinessCommand.java, listeners/ (Gui, Chat, PlayerQuit, CasinoCommission)
 - [2026-12-25] Сборка mvn -q clean package прошла успешно (JDK 25), jar target/BusinessCore-1.0.0.jar

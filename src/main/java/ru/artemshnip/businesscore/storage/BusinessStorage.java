@@ -50,7 +50,8 @@ public final class BusinessStorage {
     }
 
     /**
-     * Загружает бизнесы с диска; если файла нет — берёт значения из ресурсов JAR и сохраняет их асинхронно.
+     * Загружает бизнесы с диска; если файла нет — берёт значения из ресурсов JAR и
+     * сохраняет их асинхронно.
      */
     public void load() {
         boolean existed = Files.exists(file);
@@ -66,7 +67,8 @@ public final class BusinessStorage {
             LOGGER.info("Загружено бизнесов: {}", businesses.size());
         } else {
             saveAsync();
-            LOGGER.info("Файл {} не найден — создан из ресурсов JAR ({} бизнесов).", file.getFileName(), businesses.size());
+            LOGGER.info("Файл {} не найден — создан из ресурсов JAR ({} бизнесов).", file.getFileName(),
+                    businesses.size());
         }
     }
 
@@ -96,7 +98,8 @@ public final class BusinessStorage {
                     owner = UUID.fromString(ownerRaw.trim());
                     ownerName = section.getString("owner_name", resolveOwnerName(owner));
                 } catch (IllegalArgumentException e) {
-                    LOGGER.warn("Некорректный владелец '{}' у бизнеса '{}' — бизнес считается серверным", ownerRaw, key);
+                    LOGGER.warn("Некорректный владелец '{}' у бизнеса '{}' — бизнес считается серверным", ownerRaw,
+                            key);
                 }
             }
 
@@ -109,8 +112,7 @@ public final class BusinessStorage {
                     section.getDouble("server_buy_price", 0.0D),
                     section.getDouble("server_sell_price", 0.0D),
                     section.getDouble("player_sell_price", 0.0D),
-                    section.getDouble("safe_balance", 0.0D)
-            );
+                    section.getDouble("safe_balance", 0.0D));
             businesses.put(key, business);
         }
     }
@@ -155,6 +157,22 @@ public final class BusinessStorage {
     }
 
     /**
+     * Количество бизнесов, принадлежащих игроку.
+     */
+    public int countByOwner(UUID owner) {
+        if (owner == null) {
+            return 0;
+        }
+        int count = 0;
+        for (Business business : businesses.values()) {
+            if (owner.equals(business.getOwner())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
      * Снимок всех бизнесов в виде YAML (собирается на вызывающем потоке).
      */
     public YamlConfiguration snapshot() {
@@ -170,11 +188,14 @@ public final class BusinessStorage {
                 config.set(path + ".owner_name", business.getOwnerName());
             }
             config.set(path + ".server_buy_price", wholeNumber(business.getServerBuyPrice())
-                    ? (long) business.getServerBuyPrice() : business.getServerBuyPrice());
+                    ? (long) business.getServerBuyPrice()
+                    : business.getServerBuyPrice());
             config.set(path + ".server_sell_price", wholeNumber(business.getServerSellPrice())
-                    ? (long) business.getServerSellPrice() : business.getServerSellPrice());
+                    ? (long) business.getServerSellPrice()
+                    : business.getServerSellPrice());
             config.set(path + ".player_sell_price", wholeNumber(business.getPlayerSellPrice())
-                    ? (long) business.getPlayerSellPrice() : business.getPlayerSellPrice());
+                    ? (long) business.getPlayerSellPrice()
+                    : business.getPlayerSellPrice());
             config.set(path + ".safe_balance", business.getSafeBalance());
         }
         return config;
@@ -218,7 +239,8 @@ public final class BusinessStorage {
     }
 
     /**
-     * Синхронный сброс бизнесов на диск (используется при выключении плагина и перед reload).
+     * Синхронный сброс бизнесов на диск (используется при выключении плагина и
+     * перед reload).
      */
     public boolean flushSync() {
         dirty.set(false);
